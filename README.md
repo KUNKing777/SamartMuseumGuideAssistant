@@ -6,6 +6,13 @@
 
 通过拍照识别文物，自动调用 AI 大模型生成专业讲解，并结合知识图谱和 RAG 检索增强生成技术提供深度文化解读。支持语音合成朗读讲解内容。
 
+## 预览
+
+<div align="center">
+<img src="docs/screenshot1.png" width="90%" alt="首页" />
+<img src="docs/screenshot2.png" width="90%" alt="讲解详情" />
+</div>
+
 ## 核心功能
 
 - **文物图像识别** — 基于 ERNIE 4.5 Turbo VL 多模态大模型，拍照即可识别文物
@@ -30,7 +37,7 @@
 ## 项目结构
 
 ```
-SamartMuseumGuideAssistant3.0/
+SamartMuseumGuideAssistant/
 ├── flask_app/
 │   ├── app.py              # 主应用入口
 │   ├── config.py           # 配置文件
@@ -50,6 +57,7 @@ SamartMuseumGuideAssistant3.0/
 │   ├── museum_kg.json      # 知识图谱数据（36 条边关系）
 │   ├── museum_docs/        # 文物知识文档
 │   └── vector_db/          # FAISS 向量数据库
+├── docs/                   # 项目截图
 ├── .env.example            # 环境变量示例
 └── 智慧博物馆文物讲解助手_项目文档.md  # 详细技术文档
 ```
@@ -65,8 +73,8 @@ SamartMuseumGuideAssistant3.0/
 
 ```bash
 # 克隆仓库
-git clone https://github.com/KUNKing777/SamartMuseumGuideAssistant3.0.git
-cd SamartMuseumGuideAssistant3.0/flask_app
+git clone https://github.com/KUNKing777/SamartMuseumGuideAssistant.git
+cd SamartMuseumGuideAssistant/flask_app
 
 # 创建虚拟环境
 python -m venv venv
