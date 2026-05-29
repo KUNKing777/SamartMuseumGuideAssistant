@@ -2,6 +2,8 @@
 
 智慧博物馆文物讲解助手 — 基于 ERNIE 大模型的文物智能讲解系统
 
+[![Demo](https://img.shields.io/badge/Demo-Live-00C853?style=for-the-badge&logo=githubpages&logoColor=white)](https://kunking777.github.io/SamartMuseumGuideAssistant)
+
 ## 项目简介
 
 通过拍照识别文物，自动调用 AI 大模型生成专业讲解，并结合知识图谱和 RAG 检索增强生成技术提供深度文化解读。支持语音合成朗读讲解内容。
