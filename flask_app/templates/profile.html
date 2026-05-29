@@ -1,0 +1,678 @@
+{% extends "base.html" %}
+
+{% block title %}个人设置 - 智慧博物馆文物讲解助手{% endblock %}
+
+{% block extra_css %}
+<style>
+.section {
+    display: block !important;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.profile-sidebar {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px var(--card-shadow);
+    height: fit-content;
+    transition: background-color 0.3s;
+}
+
+.profile-info {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--bg-light);
+}
+
+.profile-info i {
+    font-size: 5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.profile-info h3 {
+    margin: 0.5rem 0;
+    color: var(--text-dark);
+    word-break: break-all;
+}
+
+.text-muted {
+    color: #999;
+}
+
+.profile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.profile-nav-item {
+    padding: 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.profile-nav-item:hover {
+    background: var(--bg-light);
+    color: var(--secondary-color);
+}
+
+.profile-nav-item.active {
+    background: var(--bg-light);
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.profile-main {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px var(--card-shadow);
+    transition: background-color 0.3s;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--bg-light);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.form-group label i {
+    color: var(--secondary-color);
+    margin-right: 0.5rem;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 0.5rem;
+    color: #999;
+    font-size: 0.85rem;
+}
+
+.form-group small a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.form-group small a:hover {
+    text-decoration: underline;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--bg-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 8px var(--card-shadow);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px var(--card-shadow-hover);
+    border-color: var(--secondary-color);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px var(--card-shadow);
+}
+
+.stat-icon i {
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+}
+
+.stat-info h4 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.stat-info p {
+    margin: 0.25rem 0 0 0;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+/* 最后登录时间特殊处理 */
+.stat-card:last-child .stat-info h4 {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.history-list {
+    max-height: 400px;
+    overflow-y: auto;
+    background: var(--bg-light);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.loading-placeholder {
+    text-align: center;
+    padding: 2rem;
+    color: #999;
+}
+
+.history-item {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid var(--secondary-color);
+    transition: all 0.3s;
+}
+
+.history-item:hover {
+    box-shadow: 0 2px 8px var(--card-shadow);
+    transform: translateX(5px);
+}
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.history-item-title {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.history-item-time {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.history-item-content {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-user-cog"></i> 个人设置</h2>
+        
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-info">
+                    <i class="fas fa-user-circle"></i>
+                    <h3 id="userEmail">加载中...</h3>
+                    <p class="text-muted">会员用户</p>
+                </div>
+                
+                <nav class="profile-nav">
+                    <a href="#config" class="profile-nav-item active" data-tab="config">
+                        <i class="fas fa-cog"></i> 系统配置
+                    </a>
+                    <a href="#security" class="profile-nav-item" data-tab="security">
+                        <i class="fas fa-shield-alt"></i> 安全设置
+                    </a>
+                    <a href="#history" class="profile-nav-item" data-tab="history">
+                        <i class="fas fa-history"></i> 使用历史
+                    </a>
+                </nav>
+                
+                <button class="btn btn-secondary btn-block" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                </button>
+            </div>
+            
+            <div class="profile-main">
+                <!-- 系统配置 -->
+                <div id="config-tab" class="tab-content active">
+                    <h3><i class="fas fa-cog"></i> 系统配置</h3>
+                    
+                    <form id="configForm">
+                        <div class="form-group">
+                            <label for="apiKey">
+                                <i class="fas fa-key"></i> 百度AI Studio API Key
+                            </label>
+                            <input type="text" id="apiKey" class="form-control" 
+                                   placeholder="请输入您的API Key">
+                            <small>
+                                用于AI识别和讲解功能。
+                                <a href="https://aistudio.baidu.com/index/accessToken" target="_blank">
+                                    获取API Key
+                                </a>
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-palette"></i> 主题设置
+                            </label>
+                            <select id="theme" class="form-control">
+                                <option value="light">浅色主题</option>
+                                <option value="dark">深色主题</option>
+                                <option value="auto">跟随系统</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-language"></i> 语言设置
+                            </label>
+                            <select id="language" class="form-control">
+                                <option value="zh-CN">简体中文</option>
+                                <option value="en-US">English</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> 保存配置
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- 安全设置 -->
+                <div id="security-tab" class="tab-content">
+                    <h3><i class="fas fa-shield-alt"></i> 安全设置</h3>
+                    
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="oldPassword">
+                                <i class="fas fa-lock"></i> 当前密码
+                            </label>
+                            <input type="password" id="oldPassword" class="form-control" 
+                                   placeholder="请输入当前密码" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">
+                                <i class="fas fa-key"></i> 新密码
+                            </label>
+                            <input type="password" id="newPassword" class="form-control" 
+                                   placeholder="请输入新密码（至少6位）" required minlength="6">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmNewPassword">
+                                <i class="fas fa-check"></i> 确认新密码
+                            </label>
+                            <input type="password" id="confirmNewPassword" class="form-control" 
+                                   placeholder="请再次输入新密码" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> 修改密码
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- 使用历史 -->
+                <div id="history-tab" class="tab-content">
+                    <h3><i class="fas fa-history"></i> 使用历史</h3>
+                    
+                    <div class="history-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="uploadCount">0</h4>
+                                <p>上传次数</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="qaCount">0</h4>
+                                <p>问答次数</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="lastLogin">-</h4>
+                                <p>最后登录</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: #666; margin-bottom: 1rem;">
+                            <i class="fas fa-list"></i> 最近活动
+                        </h4>
+                        <div class="history-list" id="historyList">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i> 加载中...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// 标签切换
+document.querySelectorAll('.profile-nav-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tab = item.dataset.tab;
+        
+        document.querySelectorAll('.profile-nav-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        
+        item.classList.add('active');
+        document.getElementById(tab + '-tab').classList.add('active');
+    });
+});
+
+// 加载用户信息
+async function loadUserInfo() {
+    try {
+        const response = await fetch('/api/user/info');
+        const data = await response.json();
+        
+        if (data.success) {
+            document.getElementById('userEmail').textContent = data.data.email;
+            document.getElementById('apiKey').value = data.data.api_key || '';
+            document.getElementById('theme').value = data.data.theme || 'light';
+            document.getElementById('language').value = data.data.language || 'zh-CN';
+            
+            // 应用用户保存的主题
+            const userTheme = data.data.theme || 'light';
+            applyTheme(userTheme);
+            
+            // 加载统计数据
+            document.getElementById('uploadCount').textContent = data.data.upload_count || 0;
+            document.getElementById('qaCount').textContent = data.data.qa_count || 0;
+            document.getElementById('lastLogin').textContent = data.data.last_login || '-';
+        }
+    } catch (error) {
+        console.error('加载用户信息失败:', error);
+    }
+}
+
+// 保存配置
+document.getElementById('configForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const apiKey = document.getElementById('apiKey').value;
+    const theme = document.getElementById('theme').value;
+    const language = document.getElementById('language').value;
+    
+    showLoading();
+    
+    try {
+        const response = await fetch('/api/user/config', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ api_key: apiKey, theme, language })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // 立即应用主题
+            applyTheme(theme);
+            showNotification('配置保存成功！', 'success');
+        } else {
+            showNotification(data.message || '保存失败', 'error');
+        }
+    } catch (error) {
+        showNotification('保存失败: ' + error.message, 'error');
+    } finally {
+        hideLoading();
+    }
+});
+
+// 主题选择变化时实时预览
+document.getElementById('theme').addEventListener('change', function() {
+    applyTheme(this.value);
+});
+
+// 修改密码
+document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const oldPassword = document.getElementById('oldPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+    
+    if (newPassword !== confirmNewPassword) {
+        showNotification('两次输入的新密码不一致', 'error');
+        return;
+    }
+    
+    showLoading();
+    
+    try {
+        const response = await fetch('/api/user/password', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ old_password: oldPassword, new_password: newPassword })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification('密码修改成功！', 'success');
+            document.getElementById('passwordForm').reset();
+        } else {
+            showNotification(data.message || '修改失败', 'error');
+        }
+    } catch (error) {
+        showNotification('修改失败: ' + error.message, 'error');
+    } finally {
+        hideLoading();
+    }
+});
+
+// 退出登录
+function logout() {
+    if (confirm('确定要退出登录吗？')) {
+        fetch('/api/logout', { method: 'POST' })
+            .then(() => {
+                window.location.href = '/login';
+            });
+    }
+}
+
+// 加载历史记录
+async function loadHistory() {
+    try {
+        const [uploadRes, qaRes] = await Promise.all([
+            fetch('/api/upload-history'),
+            fetch('/api/qa-history')
+        ]);
+        
+        const uploadData = await uploadRes.json();
+        const qaData = await qaRes.json();
+        
+        const historyList = document.getElementById('historyList');
+        const activities = [];
+        
+        // 添加上传记录
+        if (uploadData.success && uploadData.data) {
+            uploadData.data.forEach(item => {
+                activities.push({
+                    type: 'upload',
+                    title: `识别文物: ${item.artifact_name}`,
+                    content: `置信度: ${(item.confidence * 100).toFixed(1)}%`,
+                    time: item.created_at,
+                    icon: 'fa-image'
+                });
+            });
+        }
+        
+        // 添加问答记录
+        if (qaData.success && qaData.data) {
+            qaData.data.forEach(item => {
+                activities.push({
+                    type: 'qa',
+                    title: `问题: ${item.question}`,
+                    content: item.answer.substring(0, 100) + '...',
+                    time: item.created_at,
+                    icon: 'fa-comments'
+                });
+            });
+        }
+        
+        // 按时间排序
+        activities.sort((a, b) => new Date(b.time) - new Date(a.time));
+        
+        // 显示最近10条
+        const recentActivities = activities.slice(0, 10);
+        
+        if (recentActivities.length === 0) {
+            historyList.innerHTML = '<p class="text-muted" style="text-align: center; padding: 2rem;">暂无活动记录</p>';
+            return;
+        }
+        
+        historyList.innerHTML = recentActivities.map(activity => `
+            <div class="history-item">
+                <div class="history-item-header">
+                    <span class="history-item-title">
+                        <i class="fas ${activity.icon}" style="color: #D2691E; margin-right: 8px;"></i>
+                        ${activity.title}
+                    </span>
+                    <span class="history-item-time">${formatTime(activity.time)}</span>
+                </div>
+                <div class="history-item-content">${activity.content}</div>
+            </div>
+        `).join('');
+        
+    } catch (error) {
+        console.error('加载历史记录失败:', error);
+        document.getElementById('historyList').innerHTML = 
+            '<p class="text-muted" style="text-align: center; padding: 2rem;">加载失败</p>';
+    }
+}
+
+function formatTime(timeStr) {
+    if (!timeStr) return '-';
+    
+    // 处理时间字符串，确保正确解析
+    let date;
+    if (timeStr.includes('T')) {
+        // ISO格式: 2025-12-04T15:16:00
+        date = new Date(timeStr);
+    } else if (timeStr.includes('-') && timeStr.includes(':')) {
+        // MySQL格式: 2025-12-04 15:16:00
+        date = new Date(timeStr.replace(' ', 'T'));
+    } else {
+        date = new Date(timeStr);
+    }
+    
+    const now = new Date();
+    const diff = now - date;
+    
+    // 如果时间差为负数，说明是时区问题，直接显示时间
+    if (diff < 0) {
+        return date.toLocaleString('zh-CN', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+    
+    const seconds = Math.floor(diff / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    
+    if (seconds < 60) return '刚刚';
+    if (minutes < 60) return `${minutes}分钟前`;
+    if (hours < 24) return `${hours}小时前`;
+    if (days < 7) return `${days}天前`;
+    
+    return date.toLocaleString('zh-CN', {
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+// 页面加载时获取用户信息
+loadUserInfo();
+loadHistory();
+</script>
+{% endblock %}

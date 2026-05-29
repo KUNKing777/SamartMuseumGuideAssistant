@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="home" class="section active">
+    <div class="container">
+        <div class="hero">
+            <h1 class="hero-title">
+                <img src="{{ url_for('static', filename='images/LOGO.png') }}" alt="智慧博物馆" class="hero-title-logo">
+                智慧博物馆文物讲解助手
+            </h1>
+            <p class="hero-subtitle">基于 ERNIE 4.5 VL 与 RAG 的文物知识图谱讲解系统</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-camera feature-icon"></i>
+                    <h3>文物图像识别</h3>
+                    <p>上传文物图片，AI自动识别文物类型</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-open feature-icon"></i>
+                    <h3>专业讲解生成</h3>
+                    <p>结合RAG和知识图谱，生成深入专业的文物讲解</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-project-diagram feature-icon"></i>
+                    <h3>知识图谱展示</h3>
+                    <p>可视化文物与历史人物、朝代、收藏地的关系</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock feature-icon"></i>
+                    <h3>历史时间线</h3>
+                    <p>将文物放在中国历史朝代时间线上展示</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments feature-icon"></i>
+                    <h3>智能问答</h3>
+                    <p>回答用户关于文物的各类问题，提供专业解答</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-robot feature-icon"></i>
+                    <h3>AI驱动</h3>
+                    <p>基于百度ERNIE大模型，智能分析未知文物</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn btn-primary btn-lg" onclick="navigateToSection('recognize')">
+                    <i class="fas fa-camera"></i> 开始识别文物
+                </button>
+                <button class="btn btn-secondary btn-lg" onclick="navigateToSection('qa')">
+                    <i class="fas fa-comments"></i> 智能问答
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="recognize" class="section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-camera"></i> 文物图像识别</h2>
+        <p class="section-subtitle">上传文物图片，AI将自动识别并生成专业讲解</p>
+        
+        <div class="recognize-container">
+            <div class="upload-area">
+                <div class="upload-box" id="uploadBox">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <p>点击或拖拽上传文物图片</p>
+                    <small>支持 JPG、PNG、JPEG 格式</small>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                </div>
+                <div id="imagePreview" class="image-preview" style="display: none;">
+                    <img id="previewImg" src="" alt="预览图片">
+                    <button class="btn btn-primary" id="recognizeBtn">
+                        <i class="fas fa-search"></i> 识别并讲解
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-area" id="resultArea" style="display: none;">
+                <div class="artifact-card">
+                    <h3><i class="fas fa-vase"></i> 识别结果</h3>
+                    <div class="artifact-info">
+                        <div class="info-item">
+                            <span class="label">文物名称：</span>
+                            <span class="value" id="artifactName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">识别置信度：</span>
+                            <span class="value" id="confidence">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="introduction-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="margin: 0;"><i class="fas fa-book-open"></i> 文物简介</h3>
+                        <div class="speech-controls">
+                            <button id="speechBtn" class="speech-btn" onclick="toggleSpeech()" title="语音播报">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button id="stopSpeechBtn" class="speech-btn" onclick="stopSpeech()" style="display: none;" title="停止播报">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="introduction" class="introduction-content">
+                        加载中...
+                    </div>
+                </div>
+
+                <div class="kg-card">
+                    <h3><i class="fas fa-project-diagram"></i> 知识图谱</h3>
+                    <div id="knowledgeGraph" class="kg-container">
+                        <canvas id="kgCanvas" width="800" height="500"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="qa" class="section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-comments"></i> 文物知识问答</h2>
+        <p class="section-subtitle">基于RAG和ERNIE的智能问答系统</p>
+        
+        <div class="qa-container">
+            <div class="qa-sidebar">
+                <h3><i class="fas fa-filter"></i> 选择文物</h3>
+                <select id="artifactSelect" class="form-control">
+                    <option value="">全部文物</option>
+                </select>
+
+                <h3 style="margin-top: 2rem;"><i class="fas fa-lightbulb"></i> 快捷问题</h3>
+                <div class="quick-questions">
+                    <button class="quick-question-btn" data-question="青铜器有什么历史价值？">
+                        青铜器有什么历史价值？
+                    </button>
+                    <button class="quick-question-btn" data-question="兵马俑是怎么制作的？">
+                        兵马俑是怎么制作的？
+                    </button>
+                    <button class="quick-question-btn" data-question="敦煌壁画有什么艺术特点？">
+                        敦煌壁画有什么艺术特点？
+                    </button>
+                    <button class="quick-question-btn" data-question="越王勾践剑为什么千年不锈？">
+                        越王勾践剑为什么千年不锈？
+                    </button>
+                </div>
+            </div>
+
+            <div class="qa-main">
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-welcome">
+                        <i class="fas fa-robot"></i>
+                        <p>您好！我是智慧博物馆助手，请问有什么可以帮您的？</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" id="questionInput" class="chat-input" placeholder="请输入您的问题...">
+                    <button id="sendBtn" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> 发送
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="timeline" class="section">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-clock"></i> 中国历史朝代时间线</h2>
+        <p class="section-subtitle">了解各个文物所处的历史时期</p>
+        
+        <div class="timeline-controls">
+            <div style="display: flex; gap: 15px; align-items: flex-start; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label for="timelineArtifactSelect">选择数据库中的文物：</label>
+                    <select id="timelineArtifactSelect" class="form-control">
+                        <option value="">无</option>
+                    </select>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label for="customArtifactInput">或输入未知文物名称：</label>
+                    <input type="text" id="customArtifactInput" class="form-control" placeholder="例如：司母戊鼎">
+                </div>
+                <div style="display: flex; flex-direction: column;">
+                    <label style="visibility: hidden; height: 1.5em;">占位</label>
+                    <button id="analyzeTimelineBtn" class="btn btn-primary" style="height: 46px; white-space: nowrap;">
+                        <i class="fas fa-search"></i> AI分析时间线
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-container" id="timelineContainer">
+            <canvas id="timelineCanvas"></canvas>
+        </div>
+
+        <div class="kg-full-container">
+            <h3><i class="fas fa-project-diagram"></i> 文物知识图谱全景</h3>
+            <div id="fullKnowledgeGraph" class="kg-container">
+                <canvas id="fullKgCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth-check.js') }}"></script>
+<script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+<script src="{{ url_for('static', filename='js/kg-enhanced.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recognize.js') }}"></script>
+<script src="{{ url_for('static', filename='js/qa.js') }}"></script>
+<script src="{{ url_for('static', filename='js/timeline.js') }}"></script>
+<script src="{{ url_for('static', filename='js/kg-test.js') }}"></script>
+{% endblock %}

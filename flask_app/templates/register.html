@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}注册 - 智慧博物馆文物讲解助手{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <img src="{{ url_for('static', filename='images/LOGO.png') }}" alt="智慧博物馆" class="auth-logo">
+            <h2>用户注册</h2>
+            <p>创建账号以保存您的配置和历史记录</p>
+        </div>
+        
+        <form id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i> 邮箱
+                </label>
+                <input type="email" id="email" name="email" class="form-control" 
+                       placeholder="请输入邮箱" required>
+                <small>用于登录和接收通知</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i> 密码
+                </label>
+                <input type="password" id="password" name="password" class="form-control" 
+                       placeholder="请输入密码（至少6位）" required minlength="6">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">
+                    <i class="fas fa-lock"></i> 确认密码
+                </label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" 
+                       placeholder="请再次输入密码" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="apiKey">
+                    <i class="fas fa-key"></i> 百度AI Studio API Key（可选）
+                </label>
+                <input type="text" id="apiKey" name="apiKey" class="form-control" 
+                       placeholder="可在注册后配置">
+                <small>用于AI功能，可以稍后在设置中配置</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-user-plus"></i> 注册
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>已有账号？ <a href="{{ url_for('login') }}">立即登录</a></p>
+            <p><a href="{{ url_for('index') }}">跳过注册，继续访问</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-container {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.auth-header h2 {
+    color: #8B4513;
+    margin-bottom: 0.5rem;
+}
+
+.auth-header p {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.auth-form label i {
+    color: #D2691E;
+    margin-right: 0.5rem;
+}
+
+.auth-form small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #999;
+    font-size: 0.85rem;
+}
+
+.btn-block {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    color: #666;
+}
+
+.auth-footer p {
+    margin: 0.5rem 0;
+}
+
+.auth-footer a {
+    color: #D2691E;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const apiKey = document.getElementById('apiKey').value;
+    
+    // 验证密码
+    if (password !== confirmPassword) {
+        showNotification('两次输入的密码不一致', 'error');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showNotification('密码长度至少6位', 'error');
+        return;
+    }
+    
+    showLoading();
+    
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, password, api_key: apiKey })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification('注册成功！正在跳转...', 'success');
+            setTimeout(() => {
+                window.location.href = '/login';
+            }, 1500);
+        } else {
+            showNotification(data.message || '注册失败', 'error');
+        }
+    } catch (error) {
+        showNotification('注册失败: ' + error.message, 'error');
+    } finally {
+        hideLoading();
+    }
+});
+</script>
+{% endblock %}

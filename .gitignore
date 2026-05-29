@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+uploaded_images/
+*.zip
+*.tar
+*.gz
+
+# Large data files (keep structure, exclude binaries)
+data/vector_db/faiss.index
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite3
