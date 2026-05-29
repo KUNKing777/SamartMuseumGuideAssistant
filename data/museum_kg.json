@@ -1,0 +1,411 @@
+{
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "青铜器",
+      "type": "artifact",
+      "properties": {
+        "material": "青铜"
+      }
+    },
+    {
+      "id": "a2",
+      "name": "兵马俑",
+      "type": "artifact",
+      "properties": {
+        "material": "陶土"
+      }
+    },
+    {
+      "id": "a3",
+      "name": "敦煌壁画",
+      "type": "artifact",
+      "properties": {
+        "material": "颜料"
+      }
+    },
+    {
+      "id": "a4",
+      "name": "唐三彩",
+      "type": "artifact",
+      "properties": {
+        "material": "陶土"
+      }
+    },
+    {
+      "id": "a5",
+      "name": "越王勾践剑",
+      "type": "artifact",
+      "properties": {
+        "material": "青铜"
+      }
+    },
+    {
+      "id": "a6",
+      "name": "甲骨文",
+      "type": "artifact",
+      "properties": {
+        "material": "龟甲兽骨"
+      }
+    },
+    {
+      "id": "a7",
+      "name": "四羊方尊",
+      "type": "artifact",
+      "properties": {
+        "material": "青铜"
+      }
+    },
+    {
+      "id": "a8",
+      "name": "汉长信宫灯",
+      "type": "artifact",
+      "properties": {
+        "material": "青铜"
+      }
+    },
+    {
+      "id": "a9",
+      "name": "曾侯乙编钟",
+      "type": "artifact",
+      "properties": {
+        "material": "青铜"
+      }
+    },
+    {
+      "id": "a10",
+      "name": "清明上河图",
+      "type": "artifact",
+      "properties": {
+        "material": "绢本"
+      }
+    },
+    {
+      "id": "e1",
+      "name": "商朝",
+      "type": "era",
+      "start_year": -1600,
+      "end_year": -1046
+    },
+    {
+      "id": "e2",
+      "name": "周朝",
+      "type": "era",
+      "start_year": -1046,
+      "end_year": -256
+    },
+    {
+      "id": "e3",
+      "name": "秦朝",
+      "type": "era",
+      "start_year": -221,
+      "end_year": -206
+    },
+    {
+      "id": "e4",
+      "name": "汉朝",
+      "type": "era",
+      "start_year": -202,
+      "end_year": 220
+    },
+    {
+      "id": "e5",
+      "name": "唐朝",
+      "type": "era",
+      "start_year": 618,
+      "end_year": 907
+    },
+    {
+      "id": "e6",
+      "name": "宋朝",
+      "type": "era",
+      "start_year": 960,
+      "end_year": 1279
+    },
+    {
+      "id": "e7",
+      "name": "夏朝",
+      "type": "era",
+      "start_year": -2070,
+      "end_year": -1600
+    },
+    {
+      "id": "e8",
+      "name": "元朝",
+      "type": "era",
+      "start_year": 1271,
+      "end_year": 1368
+    },
+    {
+      "id": "e9",
+      "name": "明朝",
+      "type": "era",
+      "start_year": 1368,
+      "end_year": 1644
+    },
+    {
+      "id": "e10",
+      "name": "清朝",
+      "type": "era",
+      "start_year": 1644,
+      "end_year": 1912
+    },
+    {
+      "id": "p1",
+      "name": "秦始皇",
+      "type": "person"
+    },
+    {
+      "id": "p2",
+      "name": "越王勾践",
+      "type": "person"
+    },
+    {
+      "id": "p3",
+      "name": "曾侯乙",
+      "type": "person"
+    },
+    {
+      "id": "p4",
+      "name": "张择端",
+      "type": "person"
+    },
+    {
+      "id": "c1",
+      "name": "中国国家博物馆",
+      "type": "collection"
+    },
+    {
+      "id": "c2",
+      "name": "秦始皇兵马俑博物馆",
+      "type": "collection"
+    },
+    {
+      "id": "c3",
+      "name": "敦煌莫高窟",
+      "type": "collection"
+    },
+    {
+      "id": "c4",
+      "name": "湖北省博物馆",
+      "type": "collection"
+    },
+    {
+      "id": "c5",
+      "name": "故宫博物院",
+      "type": "collection"
+    },
+    {
+      "id": "cat1",
+      "name": "青铜礼器",
+      "type": "category"
+    },
+    {
+      "id": "cat2",
+      "name": "陶俑",
+      "type": "category"
+    },
+    {
+      "id": "cat3",
+      "name": "壁画",
+      "type": "category"
+    },
+    {
+      "id": "cat4",
+      "name": "彩陶",
+      "type": "category"
+    },
+    {
+      "id": "cat5",
+      "name": "兵器",
+      "type": "category"
+    },
+    {
+      "id": "cat6",
+      "name": "甲骨",
+      "type": "category"
+    },
+    {
+      "id": "cat7",
+      "name": "绘画",
+      "type": "category"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a1",
+      "target": "e1",
+      "type": "created_in"
+    },
+    {
+      "source": "a1",
+      "target": "e2",
+      "type": "created_in"
+    },
+    {
+      "source": "a2",
+      "target": "e3",
+      "type": "created_in"
+    },
+    {
+      "source": "a3",
+      "target": "e5",
+      "type": "created_in"
+    },
+    {
+      "source": "a4",
+      "target": "e5",
+      "type": "created_in"
+    },
+    {
+      "source": "a5",
+      "target": "e2",
+      "type": "created_in"
+    },
+    {
+      "source": "a6",
+      "target": "e1",
+      "type": "created_in"
+    },
+    {
+      "source": "a7",
+      "target": "e1",
+      "type": "created_in"
+    },
+    {
+      "source": "a8",
+      "target": "e4",
+      "type": "created_in"
+    },
+    {
+      "source": "a9",
+      "target": "e2",
+      "type": "created_in"
+    },
+    {
+      "source": "a10",
+      "target": "e6",
+      "type": "created_in"
+    },
+    {
+      "source": "a2",
+      "target": "p1",
+      "type": "associated_with"
+    },
+    {
+      "source": "a5",
+      "target": "p2",
+      "type": "owned_by"
+    },
+    {
+      "source": "a9",
+      "target": "p3",
+      "type": "owned_by"
+    },
+    {
+      "source": "a10",
+      "target": "p4",
+      "type": "created_by"
+    },
+    {
+      "source": "a1",
+      "target": "c1",
+      "type": "collected_by"
+    },
+    {
+      "source": "a2",
+      "target": "c2",
+      "type": "found_in"
+    },
+    {
+      "source": "a3",
+      "target": "c3",
+      "type": "housed_in"
+    },
+    {
+      "source": "a4",
+      "target": "c1",
+      "type": "collected_by"
+    },
+    {
+      "source": "a5",
+      "target": "c5",
+      "type": "collected_by"
+    },
+    {
+      "source": "a6",
+      "target": "c1",
+      "type": "collected_by"
+    },
+    {
+      "source": "a7",
+      "target": "c1",
+      "type": "collected_by"
+    },
+    {
+      "source": "a8",
+      "target": "c5",
+      "type": "collected_by"
+    },
+    {
+      "source": "a9",
+      "target": "c4",
+      "type": "collected_by"
+    },
+    {
+      "source": "a10",
+      "target": "c5",
+      "type": "collected_by"
+    },
+    {
+      "source": "a1",
+      "target": "cat1",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a2",
+      "target": "cat2",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a3",
+      "target": "cat3",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a4",
+      "target": "cat4",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a5",
+      "target": "cat5",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a6",
+      "target": "cat6",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a7",
+      "target": "cat1",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a8",
+      "target": "cat1",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a9",
+      "target": "cat1",
+      "type": "belongs_to"
+    },
+    {
+      "source": "a10",
+      "target": "cat7",
+      "type": "belongs_to"
+    }
+  ]
+}
